@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Mobile responsive -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My File Server</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f6f8;
+            color: #222;
+        }
+
+        /* Header */
+        header {
+            background: #1f2937;
+            color: white;
+            padding: 20px;
+        }
+
+        .header-container {
+            max-width: 1100px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .status {
+            font-size: 14px;
+            color: #9ca3af;
+        }
+
+        /* Main */
+        main {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .welcome {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .welcome h1 {
+            margin-bottom: 10px;
+        }
+
+        .welcome p {
+            color: #666;
+        }
+
+        /* Search */
+        .search-box {
+            margin-top: 20px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        /* Categories */
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .category {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .category:hover {
+            transform: translateY(-3px);
+        }
+
+        .category-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+
+        .category h3 {
+            margin-bottom: 5px;
+        }
+
+        .category p {
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* Files */
+        .files-section {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .files-section h2 {
+            margin-bottom: 20px;
+        }
+
+        .file {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px;
+            border-top: 1px solid #eee;
+            gap: 15px;
+        }
+
+        .file-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .file-icon {
+            font-size: 30px;
+        }
+
+        .file-name {
+            font-weight: bold;
+        }
+
+        .file-size {
+            color: #888;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        .download-btn {
+            background: #2563eb;
+            color: white;
+            padding: 9px 15px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .download-btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 30px;
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* Mobile */
+        @media (max-width: 600px) {
+
+            .header-container {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .file {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .download-btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+
+            <div class="logo">
+                📁 My File Server
+            </div>
+
+            <div class="status">
+                Online
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main>
+
+        <!-- Welcome -->
+        <section class="welcome">
+
+            <h1>Welcome to My File Server</h1>
+
+            <p>
+                Download software, documents, drivers and other useful files.
+            </p>
+
+            <!-- Search -->
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="🔍 Search files..."
+                    onkeyup="searchFiles()"
+                >
+            </div>
+
+        </section>
+
+
+        <!-- CATEGORIES -->
+        <section class="categories">
+
+            <div class="category">
+                <div class="category-icon">💻</div>
+                <h3>Software</h3>
+                <p>Applications and tools</p>
+            </div>
+
+            <div class="category">
+                <div class="category-icon">📄</div>
+                <h3>Documents</h3>
+                <p>PDF and documents</p>
+            </div>
+
+            <div class="category">
+                <div class="category-icon">🔧</div>
+                <h3>Drivers</h3>
+                <p>Computer drivers</p>
+            </div>
+
+            <div class="category">
+                <div class="category-icon">📚</div>
+                <h3>Tutorials</h3>
+                <p>Learning materials</p>
+            </div>
+
+        </section>
+
+
+        <!-- FILE LIST -->
+        <section class="files-section">
+
+            <h2>📂 Latest Files</h2>
+
+
+            <!-- File 1 -->
+            <div class="file">
+
+                <div class="file-info">
+
+                    <div class="file-icon">
+                        📄
+                    </div>
+
+                    <div>
+                        <div class="file-name">
+                            Sample Document.pdf
+                        </div>
+
+                        <div class="file-size">
+                            PDF • 2.5 MB
+                        </div>
+                    </div>
+
+                </div>
+
+                <a
+                    href="files/sample.pdf"
+                    class="download-btn"
+                    download
+                >
+                    Download
+                </a>
+
+            </div>
+
+
+            <!-- File 2 -->
+            <div class="file">
+
+                <div class="file-info">
+
+                    <div class="file-icon">
+                        📦
+                    </div>
+
+                    <div>
+                        <div class="file-name">
+                            Sample Software.zip
+                        </div>
+
+                        <div class="file-size">
+                            ZIP • 15 MB
+                        </div>
+                    </div>
+
+                </div>
+
+                <a
+                    href="files/sample.zip"
+                    class="download-btn"
+                    download
+                >
+                    Download
+                </a>
+
+            </div>
+
+
+            <!-- File 3 -->
+            <div class="file">
+
+                <div class="file-info">
+
+                    <div class="file-icon">
+                        📘
+                    </div>
+
+                    <div>
+                        <div class="file-name">
+                            Network Tutorial.pdf
+                        </div>
+
+                        <div class="file-size">
+                            PDF • 5 MB
+                        </div>
+                    </div>
+
+                </div>
+
+                <a
+                    href="files/network-tutorial.pdf"
+                    class="download-btn"
+                    download
+                >
+                    Download
+                </a>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        © 2026 My File Server
+
+        <br>
+
+        Powered by GitHub Pages
+
+    </footer>
+
+
+    <!-- SEARCH SCRIPT -->
+    <script>
+
+        function searchFiles() {
+
+            let input =
+                document.getElementById("searchInput")
+                .value
+                .toLowerCase();
+
+            let files =
+                document.querySelectorAll(".file");
+
+            files.forEach(function(file) {
+
+                let name =
+                    file.querySelector(".file-name")
+                    .textContent
+                    .toLowerCase();
+
+                if (name.includes(input)) {
+
+                    file.style.display = "flex";
+
+                } else {
+
+                    file.style.display = "none";
+
+                }
+
+            });
+
+        }
+
+    </script>
+
+</body>
+</html>
